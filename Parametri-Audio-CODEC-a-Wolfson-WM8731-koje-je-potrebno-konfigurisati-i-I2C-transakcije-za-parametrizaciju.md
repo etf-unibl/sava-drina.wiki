@@ -1,0 +1,1 @@
+**Parametri CODEC-a koje je potrebno konfigurisati za potrebe projekta:**
