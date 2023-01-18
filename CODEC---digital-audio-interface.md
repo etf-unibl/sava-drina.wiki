@@ -1,0 +1,48 @@
+![blok dijagram2](https://user-images.githubusercontent.com/116508532/213308169-03a22aca-9798-4794-b598-f81446543e5d.png)
+
+
+Digitalni audio interfejs služi za razmjenu digitalnih poruka između FPGA čipa i CODECa. Odnosno, preko ovog interfejsa odmjereni signal (u našem slučaju signal sa mikrofona odmjeren na ADC konvertoru) prosljeđujemo od CODECa ka FPGA čipu. 
+Sa druge strane moguće je i digitalni audio zapis proslijediti od FPGA ka CODECu. 
+Na sljedećoj slici prikazani su pinovi digitalnog interfejsa:
+
+![pinoviii2](https://user-images.githubusercontent.com/116508532/213309240-e4fffeb5-588d-4dcf-9e6f-cc0648cad8aa.png)
+
+**DIGITALNI AUDIO INTERFACE**
+
+1. **AUD_ADCDAT** - preko ovog pina šaljemo odmjereni audio signal ka FPGA čipu. Podaci su sinhroni sa BCLK taktom.
+2. **AUD_DACDAT** - preko ovog pina šaljemo digitalni podatak od FPGA ka CODECu. Podaci su sinhroni sa BCLK taktom.
+3. **AUD_BCLK** - takt signal. Može da ga generiše i FPGA a i CODEC (zavisno od konfiguracije master/slave).
+4. **AUD_XCK** - eksterni takt signal. Dovodi se sa FPGA na CODEC, podržava frekvenciju do 195.3GHz.
+5. **AUD_ADCLRCK** - takt signal može da se dovede i sa FPGA i sa CODECa. "Alignment clock", kontroliše da li je lijevi/desni kanal prisutan na 
+                     ADCDAT liniji.
+6. **AUD_DACLRCK** - takt signal može da se dovede i sa FPGA i sa CODECa. "Alignment clock", kontroliše da li je lijevi/desni kanal prisutan na 
+                     DACDAT liniji.
+
+ **I2C_SCLK** i **I2C_SDAT** pinovi nisu dio digitalnog interfejsa, koriste se za kontrolni interfejs.
+
+Na sljedećoj slici prikazana je veza FPGA i CODEC čipa:
+
+![fpga kodek](https://user-images.githubusercontent.com/116508532/213315191-83ae7ec7-c6e3-4fe2-872a-b3c0efc17013.png)
+
+Digitalni audio interface ima 4. moda rada:
+
+1.**I2S**
+
+2.**Left Justified**
+
+3.**Right Justified**
+
+4.**DSP**
+
+
+
+Registar za kontrolu audio **digitalnog audio interfejsa**
+
+![digital-audio-format](https://user-images.githubusercontent.com/116508532/213315061-68f47f16-1e42-443a-ad00-07e9176fbe36.png)
+
+U ovom registru podrazumjevano su podešene sljedeće opcije:
+* komunikacija **I2S**
+* CODEC je podesen kao **slave**
+
+
+
