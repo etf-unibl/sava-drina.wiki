@@ -37,7 +37,7 @@ Sva četiri ova režima su _MSB first_ i rade sa podacima od 16 do 32 bita.
 
 **_Napomena_**: Imati na umu da 32-bitni podaci nisu podržani u pravom poravnatom režimu.
 
-_**Broj bita ulaznih audio podataka**_ je takođe konfigurabilan i može biti: 16, 20, 24 ili 32 bita.
+_**Broj bita ulaznih audio podataka**_ je takođe konfigurabilan i može biti: **16**, **20**, **24** ili **32** bita.
 
 **_3. Power Down Modes_**
 
@@ -69,7 +69,11 @@ U slučaju 2-žičnog MPU serijskog interfejsa, WM8731 može da radi samo kao _s
 
 ![Image](https://user-images.githubusercontent.com/75122997/213214537-9ecf80b4-f136-4d5c-9b20-bb8e8c5e86a6.PNG)
 
-Prije nego što pređemo na same I2C transakcije, pogledaćemo adrese i kratak opis registara Audio CODEC-a WM8731.
+Da bi kontrolisao WM8731 na 2-žičnoj magistrali, glavni (_master_) kontrolni uređaj(u našem slučaju _FPGA_) mora da započne prenos podataka uspostavljanjem _start condition_-a, definisanog tranzicijom sa visokog na niski logički nivo na SDIN-u, dok SCLK ostaje visok. Ovo ukazuje da će uslijediti prenos adrese, a zatim i podataka. Svi periferni uređaji na 2-žičnoj magistrali reaguju na _start condition_ i pomijeraju se u sledećih osam bita (7-bitna adresa + R/W bit). Šalje se prvo MSB. 7-bitna adresa se sastoji od 6-bitne osnovne adrese + jednog programabilnog bita za izbor jedne od dvije dostupne adrese za ovaj uređaj (kao što je prikazano u tabeli na prethodnoj slici). Ako je primljena tačna adresa i R/W bit je '0', što ukazuje na upis, onda će WM8731 odgovoriti tako što će povući SDIN na nizak nivo na sledećem taktu impulsu(ACK). WM8731 je uređaj samo za pisanje i reagovaće samo na R/w bit koji ukazuje na   upisivanje. Ako adresa nije prepoznata, uređaj će se vratiti u stanje mirovanja i sačekati novi startni uslov i važeću adresu.
+
+Jednom kada WM8731 potvrdi tačnu adresu, kontroler će poslati osam bita podataka (biti B15-B8). WM8731 će tada potvrditi poslate podatke tako što će povući SDIN na nizak nivo za jedan takt impuls. Kontroler će zatim poslati preostalih osam bita podataka (biti B7-B0) i WM8731 će zatim ponovo potvrditi postavljanjem SDIN na nizak nivo. _Stop condition_ je definisan kada postoji tranzicija sa niskog na visok nivo na SDIN-u dok je SCLK visok. Ako se u bilo kojem trenutku prenosa podataka detektuje _start condition_ ili _stop condition_ koji nije u nizu, tada će uređaj preći u stanje mirovanja (_idle_). Nakon što primi kompletnu adresu i niz podataka, WM8731 se vraća u stanje mirovanja i čeka drugi uslov za početak. Svako upisivanje u registar zahtijeva kompletan niz: _start condition_, adresa uređaja i R/W bit nakon čega sledi 16 bita - adresa registra i biti podataka.
+
+Prije nego što pređemo na same I2C transakcije, pogledaćemo adrese i kratak opis registara Audio CODEC-a WM8731 date na sljedećim slikama.
 
 ![Image](https://user-images.githubusercontent.com/75122997/213199751-b64224c2-38ac-48cd-b273-856c72f3f23a.PNG)
 
@@ -97,3 +101,50 @@ Prije nego što pređemo na same I2C transakcije, pogledaćemo adrese i kratak o
 
 ![Image](https://user-images.githubusercontent.com/75122997/213200110-c7cc093e-6373-4e75-9d37-a8ac392bec34.PNG)
 
+
+U nastavku slijedi niz I2C transakcija kojima smo izvršili konfigurisanje nekih osnovnih parametara CODEC-a u VHDL jeziku, pri čemu je ulogu _master_ uređaja imala FPGA komponenta, a _slave_ uređaj je, naravno, Audio CODEC WM8731.
+
+Neke od I2C transakcija (izdvojen kod upisa odgovarajućih vrijednosti parametara u registre sa odgovarajućom adresom) za parametrizaciju CODEC-a su:
+
+`WM_i2c_data(15 downto 9) <= "0001000";
+        WM_i2c_data(8 downto 0) <= "000001101";`
+
+Prethodna transakcija definiše upis vrijednosti "000001101" u registar Audio Codec-a čija je adresa "0001000" (_Sampling Control_ registar). Na ovaj način smo definisali da je režim rada _USB mode_(bit USB/NORMAL = '1'), frekvencija odmjeravanja (i za ADC i za DAC) je 8kHz - frekvencija govornog signala (biti SR[3:0] = "0011"), bit BOSR = '0' => _Base Over-Sampling Rate_ = 250fs.
+
+`WM_i2c_data(15 downto 9) <= "0000111";
+        WM_i2c_data(8 downto 0) <= "000001010";` 
+
+Prethodna transakcija definiše upis vrijednosti "000001010" u registar Audio Codec-a čija je adresa "0000111" (_Digital Audio Interface Format_ registar). Na ovaj način smo definisali da je _Audio Data Format_ I2S (biti FORMAT[1:0] = "10" i to je ujedno i podrazumijevana vrijednost ovih bita => podrazumijevani format audio podataka je I2S), da je broj bita ulaznih audio podataka 24 bita (biti IWL[1:0] = "10" i to je ujedno i podrazumijevana vrijednost ovih bita => podrazumijevani broj bita ulaznog audio signala je 24 bita).
+
+`WM_i2c_data(15 downto 9) <= "0000110";
+        WM_i2c_data(8 downto 0) <= "000001111";`
+
+Prethodna transakcija definiše upis vrijednosti "000001111" u registar Audio Codec-a čija je adresa "0000110" (_Power Down Control_ registar). Na ovaj način smo omogućili _Line Input Power Down_ (bit LINEINPD = '1'), _Microphone Input an Bias Power Down_ (bit MICPD = '1'), _ADC Power Down_ (bit ADCPD = '1') i _DAC Power Down_ (bit DACPD = '1').
+
+`WM_i2c_data(15 downto 9)<="0000010";
+		  WM_i2c_data(8 downto 0)<="101111001";`
+
+Prethodna transakcija definiše upis vrijednosti "101111001" u registar Audio Codec-a čija je adresa "0000010" (_Left Headphone Out_ registar) i na taj način smo definisali jačinu lijevog kanala slušalica.
+
+`WM_i2c_data(15 downto 9) <= "0000100";
+        WM_i2c_data(8 downto 0) <= "000010000";`
+
+Prethodna transakcija definiše upis vrijednosti "000010000" u registar Audio Codec-a čija je adresa "0000100" (_Analogue Audio Path Control_ registar) i na taj način smo onemogućili _Mic Input Mute to ADC_ (bit MUTEMIC = '0') i omogućili DAC na LINOUT (bit DACSEL = '1').
+
+`WM_i2c_data(15 downto 9) <= "0000101";
+        WM_i2c_data(8 downto 0) <= "000000000";`
+
+Prethodna transakcija definiše upis vrijednosti "000000000" u registar Audio Codec-a čija je adresa "0000101" (_Digital Audio Path Control_ registar) i na taj način smo omogućili _DAC Soft Mute Control_ (bit DACMU  = '1').
+
+`WM_i2c_data(15 downto 9) <= "0001001";
+        WM_i2c_data(8 downto 0) <= "111111111";`
+
+Prethodna transakcija definiše upis vrijednosti "111111111" u registar Audio Codec-a čija je adresa "0001001" (_Active Control_ registar) i na taj način smo aktivirali interfejs (bit ACTIVE  = '1').
+
+I2C transakcija 
+`WM_i2c_data(15 downto 9) <= "0001111";
+        WM_i2c_data(8 downto 0) <= "000000000";`
+
+resetuje uređaj. To se postiže upisom vrijednosti "000000000" u registar Audio Codec-a čija je adresa "0001111" (_Reset Register_ registar).
+
+_Napomena_: Prethodno navedene I2C transakcije predstavljaju ilustraciju podešavanja najvažnijih parametara Audio CODEC-a i u budućnosti će biti prilagođavane konkretnim potrebama projekta.
