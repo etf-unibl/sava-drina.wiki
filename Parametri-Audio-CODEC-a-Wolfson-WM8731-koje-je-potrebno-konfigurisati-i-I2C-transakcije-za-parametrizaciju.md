@@ -2,7 +2,7 @@
 
 ![Image](https://user-images.githubusercontent.com/75122997/213214401-9fab7294-ef30-4c50-a8c4-139399136497.PNG)
 
-## **Parametri CODEC-a koje je potrebno konfigurisati za potrebe projekta:**
+## **Parametri CODEC-a koje je potrebno konfigurisati za potrebe projekta**
 
 _**1. Sampling Control** - Režim(mode) rada i frekvencija odmjeravanja:_
 
