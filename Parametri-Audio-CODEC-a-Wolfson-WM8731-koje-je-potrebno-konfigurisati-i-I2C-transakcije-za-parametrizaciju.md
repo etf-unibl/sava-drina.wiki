@@ -8,7 +8,6 @@ Audio CODEC WM8731 nudi korisniku mogućnost odmjeravanja ADC-a i DAC-a različi
 
 WM8731 se može konfigurisati kao **_master_** ili _**slave**_ uređaj. Kao _master_ uređaj, WM8731 kontroliše sekvenciranje podataka i taktova na digitalnom audio interfejsu. Kao _slave_ uređaj, WM8731 odgovara podacima na taktove koje prima preko digitalnog audio interfejsa.
 
-![master](https://drive.google.com/file/d/1GksUphYOcs8Lt3H2mkOPxdH_X6x_6tb3/view?usp=share_link)
 
 
  
