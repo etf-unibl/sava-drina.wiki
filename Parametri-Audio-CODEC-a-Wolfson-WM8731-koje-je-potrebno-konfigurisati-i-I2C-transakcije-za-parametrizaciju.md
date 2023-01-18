@@ -10,5 +10,7 @@ WM8731 se može konfigurisati kao **_master_** ili _**slave**_ uređaj. Kao _mas
 
 ![Image](https://user-images.githubusercontent.com/75122997/213192194-cf67d49f-2ddd-4506-b9bd-cf015a68b318.PNG)
 
+![Image](https://user-images.githubusercontent.com/75122997/213192641-e204ef2a-931f-4f69-925d-6f57fa1e27de.PNG)
+
  
 
