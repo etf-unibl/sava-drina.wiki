@@ -7,7 +7,7 @@ Na sljedećoj slici prikazani su pinovi digitalnog interfejsa:
 
 ![pinoviii2](https://user-images.githubusercontent.com/116508532/213309240-e4fffeb5-588d-4dcf-9e6f-cc0648cad8aa.png)
 
-**DIGITALNI AUDIO INTERFACE**
+**DIGITALNI AUDIO INTERFEJS**
 
 1. **AUD_ADCDAT** - preko ovog pina šaljemo odmjereni audio signal ka FPGA čipu. Podaci su sinhroni sa BCLK taktom.
 2. **AUD_DACDAT** - preko ovog pina šaljemo digitalni podatak od FPGA ka CODECu. Podaci su sinhroni sa BCLK taktom.
@@ -24,7 +24,7 @@ Na sljedećoj slici prikazana je veza FPGA i CODEC čipa:
 
 ![fpga kodek](https://user-images.githubusercontent.com/116508532/213315191-83ae7ec7-c6e3-4fe2-872a-b3c0efc17013.png)
 
-Digitalni audio interface ima 4. moda rada:
+Digitalni audio interfejs ima 4. moda rada:
 
 1.**I2S**
 
