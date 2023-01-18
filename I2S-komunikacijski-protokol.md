@@ -23,7 +23,6 @@ Bitno je napomenuti da je ova frekvencija takta je zapravo rezultat odmjeravanja
 ### WS linija
 
 S obzirom na to da se radi o audio vrsti signala, teoretski moguće je koristiti dva kanaa za prenos, pa zato imamo prenos u vidu logičke jedinice ili logičke nule. Obično je sinhronizovan sa opadajućom ivicom serijskog prenosa, pošto se podaci odmjeravaju na rastućoj ivici.
-Linija serijskih podataka prenosi dva vremenski multipleksirana kanala podataka - lijevi i desni kanal. Podaci se prvo prenose najvažnijim bitom (MSB) u formatu 2 komplimenta. Linija za odabir riječi označava koji kanal se trenutno emituje (niski = lijevi kanal, visoki = desni kanal). MSB podatkovne riječi tog kanala se prenosi jedan ciklus takta nakon što se linija za odabir riječi prebaci, nakon čega slijedi ostatak riječi podataka. Bitovi podataka se prenose na opadajućim rubovima takta i čitaju na rastućim rubovima takta.
 
 ### Linija za prenos podataka
 
