@@ -4,11 +4,11 @@
 
 ## **Parametri CODEC-a koje je potrebno konfigurisati za potrebe projekta:**
 
-1. _**Sampling Control** - Režim(mode) rada i frekvencija odmjeravanja:_
+_**1. Sampling Control** - Režim(mode) rada i frekvencija odmjeravanja:_
 
 Audio CODEC WM8731 nudi korisniku mogućnost odmjeravanja ADC-a i DAC-a različitim brzinama pod softverskom kontrolom u **normalnom** i **USB** **režimu**. U normalnom režimu, korisnik kontroliše brzinu odmjeravanja koristeći odgovarajuću MCLK ili _crystal_ frekvenciju i podešavanje registra kontrole brzine uzorkovanja. WM8731 može da podrži brzine uzorkovanja od 8ks/s do 96ks/s.  U USB režimu, korisnik mora da koristi fiksnu MLCK ili _crystal_  frekvenciju od 12MHz da generiše brzinu uzorkovanja od 8ks/s do 96ks/s. Zove se USB režim pošto je uobičajeni takt USB (Universal Serial Bus) na 12MHz i WM8731 se može direktno koristiti u takvim sistemima. 
 
-2. _**Digital Audio Interface Format** - Master/Slave uređaj, Digital Audio Interface Mode, broj bita ulaznih audio podataka_ 
+_**2. Digital Audio Interface Format** - Master/Slave uređaj, Digital Audio Interface Mode, broj bita ulaznih audio podataka_ 
 
 WM8731 se može konfigurisati kao **_master_** ili _**slave**_ uređaj. Kao _master_ uređaj, WM8731 kontroliše sekvenciranje podataka i taktova na digitalnom audio interfejsu. Kao _slave_ uređaj, WM8731 odgovara podacima na taktove koje prima preko digitalnog audio interfejsa.
 
@@ -39,21 +39,21 @@ Sva četiri ova režima su _MSB first_ i rade sa podacima od 16 do 32 bita.
 
 _**Broj bita ulaznih audio podataka**_ je takođe konfigurabilan i može biti: 16, 20, 24 ili 32 bita.
 
-3. **_Power Down Modes_**
+**_3. Power Down Modes_**
 
 WM8731 sadrži režime očuvanja energije u kojima se različiti blokovi kola mogu bezbjedno isključiti kako bi se sačuvala energija. Ovo se softverski programira kao što je prikazano u tabeli ispod:
 
 ![Image](https://user-images.githubusercontent.com/75122997/213222028-84ae0c6a-fea7-4b08-a831-52f280284447.PNG)
 
-4. _**Audio Signal Path Control** - Digital Audio Path Control i Analogue Audio Path Control_
+_**4. Audio Signal Path Control** - Digital Audio Path Control i Analogue Audio Path Control_
 
 Podrazumijeva podešavanje ulaznih (Line In, Mic In) i izlaznih linija(Line Out) CODEC-a, kao što su omogućenje/onemogućenje DAC na Line Out - LINEOUT ili omogućenje/onemogućenje ADC na Mic In - MICIN ili na Line In - LLINEIN i RLINEIN itd.
 
-5. _**Headphone amplifier** - podešavanje jačine zvuka slušalica_
+_**5. Headphone amplifier** - podešavanje jačine zvuka slušalica_
  
 WM8731 ima stereo izlaz za slušalice dostupan na LHPOUT i RHPOUT. Izlaz je dizajniran posebno za slušalice od 16 ili 32 oma sa maksimalnom efikasnošću i malom potrošnjom energije. Izlaz za slušalice uključuje visokokvalitetno podešavanje nivoa jačine zvuka i   funkciju isključivanja zvuka.
 
-6. **_Aktiviranje DSP and Digital Audio Interface-a_**
+**_6. Aktiviranje DSP and Digital Audio Interface-a_**
 
 Da bi se spriječili problemi u komunikaciji preko digitalnog audio interfejsa, audio interfejs je onemogućen (_tristate_ sa slabim 100k _pulldown_ otpornikom). Jednom kada se isprogramiraju audio interfejs i kontrola odabiranja, on se aktivira postavljanjem bita _ACTIVE_ upisom u odgovarajući registar.
 
