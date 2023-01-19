@@ -1,8 +1,8 @@
 # I2S komunikacijski protokol
 
-I2S komunikacijski protkol predstavlja zapravo standard koji se pomoću serijske magistrale koristi za povezivanje digitalnih audio uređaja. Koristi se za komunikaciju između integrisanih kola u električnom uređaju. Gledajući namjenu, ovaj metod predstavlja posebno razvijen protokol čija je namjena, razmjena audio podataka, što je osnovni razlog zašto je korišten na ovom projektu, te zašto je bitno posvetiti posbnu pažnju za njegovu realizaciju.
+I2S komunikacijski protokol predstavlja standardizovan serijski protokol koji se pomoću serijske magistrale koristi za povezivanje digitalnih audio uređaja. Koristi se za komunikaciju između integrisanih kola u električnom uređaju. Gledajući namjenu, ovaj protokol je razvijen da bi se omogućila razmjena audio podataka, što je osnovni razlog zašto je korišten na ovom projektu, te zašto je bitno posvetiti posbnu pažnju za njegovu realizaciju. Ovaj protokol je veoma sličan SPI protokolu, s razlikom što je I2S protokol streaming protokol, što znači da uvijek prenosi podatke. Za svaki audio uzorak postoji vrijednost lijevog i desnog kanala. Vrijednosti mogu biti bilo koji broj bita, iako su najčešće vrijednosti od 16, 20, 24 i 32 bita.
 
-I2s magistrala razdvaja signale takta i serijskih podatakam što rezultuje jednostavnijim prijemnicima od onih koji su potrebni za asihrone komunikacione sisteme.
+I2S magistrala razdvaja signale takta i serijskih podatakam što rezultuje jednostavnijim prijemnicima od onih koji su potrebni za asihrone komunikacione sisteme.
 
 Na sledećoj slici je prikazan vremenski dijagram I2S komunikacije:
 
@@ -10,26 +10,32 @@ Na sledećoj slici je prikazan vremenski dijagram I2S komunikacije:
 ![image](https://user-images.githubusercontent.com/73527927/213297818-e3de80e6-d472-415f-8bdd-966d4595ce63.png)
 
 
-Posmatrajući prethodni grafik, možemo izdvojiti tri bitne linije u ovoj komunikaciji:
+Posmatrajući prethodnu sliku, možemo vidjeti da postoje tri signala uključena u prenos audio podataka:
 
-> 1. Klok signal
-> 2. World clock linija (WS)
-> 3. Linija za prenos podataka
+> 1. Serial clock (SCK,BCLK)
+> 2. Word select (WS,LRCLK)
+> 3. Serial data (SD)
 
-### Klok signal
+### Serial clock
 
-Bitno je napomenuti da je ova frekvencija takta je zapravo rezultat odmjeravanja, broja bita kojim se predstavlja, te broj kanala koji se koristi.
+Serial clock signal služi za sinhronizaciju rada različitih komponenti u audio sistemu.
+Bitno je napomenuti da je ova frekvencija takta je podesiva i zavisi od odmjeravanja, broja bita kojim se predstavlja, te broj kanala koji se koristi.
 
 ### WS linija
 
-S obzirom na to da se radi o audio vrsti signala, teoretski moguće je koristiti dva kanaa za prenos, pa zato imamo prenos u vidu logičke jedinice ili logičke nule. Obično je sinhronizovan sa opadajućom ivicom serijskog prenosa, pošto se podaci odmjeravaju na rastućoj ivici.
+S obzirom na to da se radi o audio signalima, teoretski moguće je koristiti dva kanala za prenos, pa zato imamo prenos u vidu logičke jedinice (koristi se desni kanal) ili logičke nule (koristi se lijevi kanal). Signal WS je zajedno sa SD sinhronizovan sa opadajućom ivicom serijskog prenosa, pošto se podaci odmjeravaju na rastuću ivicu. Da bi se olakšalo rukovanje podacima i na strani prijemnika i na strani predajnika, WS signal se promijeni jedan clock period prije završetka riječi podatka, kao što se može vidjeti na slici iznad.
 
-### Linija za prenos podataka
+### Serial data
 
-Dakle, u ovoj lini se prenose odjmereni podaci koji se ili obrađuju ili su obrađeni. Kao i do sada zapis podataka je moguć u LSB ili MSB notaciji.
-Linija serijskih podataka prenosi dva vremenski multipleksirana kanala podataka - lijevi i desni kanal. Podaci se prvo prenose najvažnijim bitom (MSB) u formatu 2 komplimenta. Linija za odabir riječi označava koji kanal se trenutno emituje (niski = lijevi kanal, visoki = desni kanal). MSB podatkovne riječi tog kanala se prenosi jedan ciklus takta nakon što se linija za odabir riječi prebaci, nakon čega slijedi ostatak riječi podataka. Bitovi podataka se prenose na opadajućim rubovima takta i čitaju na rastućim rubovima takta.
+U ovoj liniji se prenose odmjereni podaci koji se ili obrađuju ili su obrađeni. Kao i do sada zapis podataka je moguć u LSB ili MSB notaciji.
+Linija serijskih podataka prenosi dva vremenski multipleksirana kanala podataka - lijevi i desni kanal. Veoma je značajno da se pri prenosu digitalne vrijednosti prvo prenose najvažniji bit (MSB) u formatu 2 komplementa, jer prijemnik i predajnik mogu uključivati različite dužine riječi. Predajnik šalje ono što ima, a prijemnik uzima ono što može da iskoristi, što dalje znači da predajnik i prijemnik moraju prepoznati koliko bita se prenosi. Ako je dužina riječi prijemnika veća od dužine riječi predajnika, LSB biti se postavljaju na nulu. Ako je dužina riječi prijemnika manja od dužine riječi predajnika, LSB biti se zanemaruju. Linija za odabir riječi označava koji kanal se trenutno emituje (niski = lijevi kanal, visoki = desni kanal). MSB podatkovne riječi tog kanala se prenosi jedan ciklus takta nakon što se linija za odabir riječi prebaci, nakon čega slijedi ostatak riječi podataka. Bitovi podataka se prenose na opadajućim rubovima takta i čitaju na rastućim rubovima takta.
 
-# I2S Transmiter
+# I2S Transmitter i Receiver
+
+I2S modul podržava i prenos i prijem serijskih audio podataka. U oba slučaja serijski podaci se pomijeraju sinhrono sa signalima SCK I WS.
+I Transmitter i Receiver mogu raditi i u Master i u Slave režimu rada.
+
+##  I2S Transmiter
 
 U prilogu se nalazi blok dijagram transmisione linije I2S protokola, te opisa svih signala koje ovaj blok dijagram treba da posjeduje za pravilno funkcionisanje:
 
@@ -49,10 +55,17 @@ Parametar mclk_sclk_ratio definiše broj ciklusa glavnog kloka (mclk) po ciklusu
 
 ![image](https://user-images.githubusercontent.com/73527927/213310233-697134ff-f95f-473a-9697-8008f3cca053.png)
 
+## I2S Receiver
+
+Signal koji su neophodni za ovakav način komunikacije su prikazani na slici ispod:
+
+![Image](https://user-images.githubusercontent.com/58885025/213470043-5822fa48-037f-488f-a113-ef868a96d7de.png)
+
+Podaci se čitaju sa sd_in pina na rastuću ivicu sclk signala. Mclk predstavlja master clock za pokretanje internih kola codeca. Frekvencija mclk je višestruka frekvencija odmjeravanja, npr. 256 * Fs, gdje Fs predstavlja frekvenciju odmjeravanja. Zahtjevi zavise od konkretnog audio codeca.
 
 # Blok dijagram I2S transakcije
 
-U nastavku se nalazi blok dijagram transakcije, gdje je prikazana veza između FPGA ploče, te kako bi trebale da izgledaju sve prateće signalne linije potrebne za komunikaciju između pomenutog modulai transmisione linije, koja se vezuje na tramiter i prijemni modul:
+U nastavku se nalazi blok dijagram transakcije, gdje je prikazana veza između FPGA ploče, te kako bi trebale da izgledaju sve prateće signalne linije potrebne za komunikaciju između pomenutog modula i transmisione linije, koja se vezuje na predajni i prijemni modul:
 
 ![image](https://user-images.githubusercontent.com/73527927/213310858-58769831-45b3-40f9-b0e2-51964a2cd12c.png)
 
