@@ -152,15 +152,17 @@ _Napomena_: Prethodno navedene I2C transakcije predstavljaju ilustraciju podeša
 ## **Povezivanje RPI za konfiguraciju CODEC-a**
 
 Kao što je prethodno rečeno, za konfiguraciju CODEC-a se koristi I2C protokol te je potrebno na ispravan način povezati linije za prenos podataka (SDA) i takt signal (SCL) sa RPI platformom. WM8731 se kontroliše preko serijske I2C magistrale, tj povezan je na HPS ili Cyclone V SoC FPGA preko I2C multipleksora. Veza od audio kola za FPGA prikazana je na slici, a pridružena dodjela pinova na FPGA je naveden u tabeli ispod.
+
 ![Screenshot (15)](https://user-images.githubusercontent.com/116368163/213483281-00f8e796-f453-4d3b-9766-20a59be20000.png)
 
 ![Screenshot (19)](https://user-images.githubusercontent.com/116368163/213483357-62c4c87a-b21c-49c5-b676-c023b43eeeac.png)
 
 DE1-SoC ploča implementira I2C multiplekser za HPS za pristup I2C magistrali. Slika prikazuje vezu I2C multipleksora sa FPGA i HPS. HPS
 može pristupiti audio CODEC-u i TV dekoderu ako i samo ako je signal HPS_I2C_CONTROL postavljen na stanje 1. Dodjela pinova I2C magistrale je navedena u tabeli. 
+
 ![Screenshot (16)](https://user-images.githubusercontent.com/116368163/213485476-051bb221-e709-4635-816f-e238f5a42b0c.png)
 
 ![Screenshot (17)](https://user-images.githubusercontent.com/116368163/213485550-9dc7586f-e437-4824-aa62-109ca9877183.png)
 
-Odavde vidimo da je potrebno spojiti SCL liniju RPI na pin J12, a SDA na K12.
+Iz tabele vidimo da je potrebno spojiti SCL liniju RPI na pin J12, a SDA na K12.
 
