@@ -54,11 +54,4 @@ Potrebno je obratiti pažnju na to da se WM8731/L oslanja na kontrolisane fazne 
 Razmjena podataka se vrši preko I2S protokola koji je detaljno opisan u zasebnom dokumentu.
 
 
-WM8731/L omogućava dva načina rada (normalan i USB) za generisanje potrebnog DAC-a i ADC stope uzorkovanja. Normalni i USB modovi su programirani pod kontrolom softvera prema tabeli prikazanoj na sljedećoj slici.
-U normalnom načinu rada, korisnik kontroliše brzinu uzorkovanja koristeći odgovarajući MCLK ili kristal. WM8731/L može podržavati brzine uzorkovanja od 8ks/s do 96ks/s.
-U USB modu, korisnik mora koristiti fiksnu MLCK ili kristalnu frekvenciju od 12MHz za generisanje uzorka brzine od 8ks/s do 96ks/s. Naziva se USB način rada jer uobičajeni USB (Universal Serial Bus) takt je na 12MHz i WM8731/L se može direktno koristiti u takvim sistemima. 
-
-![Screenshot (21)](https://user-images.githubusercontent.com/116368163/213579637-7e4c2783-83de-413a-9aa8-5043f3af08af.png)
-
-
 
