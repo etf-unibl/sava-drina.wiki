@@ -44,5 +44,14 @@ U ovom registru podrazumjevano su podešene sljedeće opcije:
 * komunikacija **I2S**
 * CODEC je podesen kao **slave**
 
+### **Rad sa interfejsom digitalnim audio interfejsom**
+
+Kao slave uređaj, WM8731/L sekvencira prijenos podataka (ADCDAT, DACDAT) preko digitalnog audio interfejsa kao odgovor na eksterne primenjene taktove (BCLK, ADCLRC, DACLRC). Ovo je ilustrovano na narednoj slici.
+
+![Screenshot (19)](https://user-images.githubusercontent.com/116368163/213499657-f7948a41-a8fa-48ee-925f-04e1a66717bb.png)
+
+Potrebno je obratiti pažnju na to da se WM8731/L oslanja na kontrolisane fazne odnose između audio interfejsa BCLK, DACLRC i glavni MCLK ili CLKOUT.
+
+
 
 
