@@ -19,7 +19,7 @@ Posmatrajući prethodnu sliku, možemo vidjeti da postoje tri signala uključena
 ### Serial clock
 
 Serial clock signal služi za sinhronizaciju rada različitih komponenti u audio sistemu.
-Bitno je napomenuti da je ova frekvencija takta je podesiva i zavisi od odmjeravanja, broja bita kojim se predstavlja, te broj kanala koji se koristi.
+Bitno je napomenuti da je ova frekvencija takta podesiva i zavisi od odmjeravanja, broja bita kojim se predstavlja, te broj kanala koji se koristi.
 
 ### WS linija
 
