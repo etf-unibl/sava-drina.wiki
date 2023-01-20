@@ -53,5 +53,10 @@ Kao slave uređaj, WM8731/L sekvencira prijenos podataka (ADCDAT, DACDAT) preko 
 Potrebno je obratiti pažnju na to da se WM8731/L oslanja na kontrolisane fazne odnose između audio interfejsa BCLK, DACLRC i master MCLK ili CLKOUT.
 Razmjena podataka se vrši preko I2S protokola koji je detaljno opisan u zasebnom dokumentu.
 
+## AKTIVIRANJE DIGITALNOG AUDIO INTERFEJSA
 
+Kako bi se sprječili problemi sa komunikacijom, audio interfejs je po difoltu isključen, pa ga je potrebno uključiti prije
+upotrebe. Ovo je moguće konfigurisati u sledećem registru:
+
+![digital_interfejs](https://user-images.githubusercontent.com/116508532/213690430-703f4ad2-c861-42b6-a5f4-386eb25c97b0.png)
 
