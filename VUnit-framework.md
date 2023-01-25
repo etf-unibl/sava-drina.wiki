@@ -103,7 +103,7 @@ vu.main()
 
 U slučaju kompleksnijeg dizajna, kada imamo više VHDL fajlova za sam opis dizajna ili više testbench fajlova i težimo da ih organizujemo u posebne direktorijume/poddirektorijume u okviru direktorijuma samog projekta, tada je neophodno dodati i putanje do odgovarajućih fajlova smještenih u tim poddirektorijumima. 
 
-Pa ako pretpostavimo da je za opis dizajna pored fajla `example.vhd` potreban još jedan .vhd fajl- `example1.vhd`. Ta dva fajla možemo smjestiti u poddirektorijum `design`. I ako pretpostavimo i da imamo 2 testbench fajla `example_tb.vhd` i example1_tb.vhd, i njih možemo organizovati u zaseban poddirektorijum, npr. `testbench`. Ako su ta 2 poddirektorijuma smještena u direktorijumu projekta- `example` direktorijum, u kojem se nalazi i `run.py` skripta, tada je u okviru skripte potrebno obezbijediti putanje do tih fajlova i tada bi `run.py` skripta bila:
+Pa ako pretpostavimo da je za opis dizajna pored fajla `example.vhd` potreban još jedan .vhd fajl- `example1.vhd`. Ta dva fajla možemo smjestiti u poddirektorijum `design`. I ako pretpostavimo i da imamo 2 testbench fajla `example_tb.vhd` i `example1_tb.vhd`, i njih možemo organizovati u zaseban poddirektorijum, npr. `testbench`. Ako su ta 2 poddirektorijuma smještena u direktorijumu projekta- `example` direktorijum, u kojem se nalazi i `run.py` skripta, tada je u okviru skripte potrebno obezbijediti putanje do tih fajlova i tada bi `run.py` skripta bila:
 
 ```
 # Uvoz paketa pathlib (iz Path biblioteke Python-a) za definisanje putanje
