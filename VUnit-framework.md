@@ -18,7 +18,7 @@ Takođe je potrebno podesiti sistemsku putanju do _Python_-a.
 
 * Windows Terminal (opciono)
 
-**Preuzimanje** VUnit-a moguće je na 2 načina:
+_**Preuzimanje**_ VUnit-a moguće je na 2 načina:
 
 1. Kloniranjem sa odgovarajućeg Git repozitorijuma komandom (iz _Git Bash_):
 `
@@ -26,7 +26,24 @@ git clone --recurse-submodules https://github.com/VUnit/vunit.git
 `
 i smiještanjem na C drive.
 
-2. Preuzimanjem zip arhive sa linka [VUnit](https://vhdlwhiz.com/getting-started-with-vunit/?fbclid=IwAR0pktCmey-wVSSt7F44ca4Nv34atXy50lEYmTNLc_wKb0aeNbvhG38l4KM) (U sekciji _Installing_ link označen sa _Download VUnit_)
+2. Preuzimanjem zip arhive sa linka [VUnit](https://vhdlwhiz.com/getting-started-with-vunit/?fbclid=IwAR0pktCmey-wVSSt7F44ca4Nv34atXy50lEYmTNLc_wKb0aeNbvhG38l4KM) (U sekciji _Installing_ link označen sa _Download VUnit_). Arhiva se zatim može eksthovati na C drive čime se dobija direktorijum _vunit-master_.
+
+_**Instaliranje**_ se vrši na sljedeći način:
+
+1. Otvaranjem terminala i navigiranjem do _vunit-master_ direktorijuma komandom `cd` ili direktnim otvaranjem terminala u tom direktorijumu
+
+2. Pokretanjem komande `setup.py install` čime se izvršava _python_ skripta _setup.py_
+
+### 2. Podešavanje putanja
+
+Za ispravan rad VUnit framework-a potrebno je dodati 2 sistemske varijable:
+
+* `VUNIT_MODELSIM_PATH` : putanja do ModelSim-a na vašem računaru
+
+* `VUNIT_SIMULATOR` : ModelSim
+
+Postupak podešavanja sistemskih varijabli prikazan je na sljedećoj slici:
+
 
 
 
