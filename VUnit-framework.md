@@ -173,3 +173,33 @@ Zatim se dodaje _runner configuration_ u entitet testbench fajla (koji je inače
 Prethodni primjer je jednostavan. Samo se vrši _report_ poruke "Hello world!", ali nas zanima kako napraviti više testnih slučajeva u okviru jednog testbench fajla od kojih se svaki izvodi u pojedinačnim, nezavisnim, simulacijama. Stavljanje više testova u testbench fajl je dobar način za dijeljenje zajedničkog okruženja za testiranje.
 
 _**Kako kreirati jedan ili više testnih slučajeva?**_
+
+Testni slučajevi se definišu u okviru `while-loop` konstrukcije:
+
+```
+  main : process
+  begin
+    test_runner_setup(runner, runner_cfg);
+
+    while test_suite loop
+
+    -- OVDE SE DEFINIŠU SVI POTREBNI TESTNI SLUČAJEVI
+
+      end if;
+    end loop;
+
+    test_runner_cleanup(runner);
+```
+A za kreiranje testnih slučajeva koristi se run funkcija VUnit-a i if-else konstrukcija:
+
+```
+      if run("test_case_name_1") then
+
+      -- KOD ZA PRVI TESTNI SLUČAJ
+
+      elsif run("test_case_name_2") then
+
+      -- KOD ZA DRUGI TESTNI SLUČAJ
+
+      end if;
+```
