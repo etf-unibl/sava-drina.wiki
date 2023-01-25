@@ -42,7 +42,11 @@ Za ispravan rad VUnit framework-a potrebno je dodati 2 sistemske varijable:
 
 * `VUNIT_SIMULATOR` : ModelSim
 
-Postupak podešavanja sistemskih varijabli prikazan je na sljedećoj slici:
+Primjer podešavanja sistemskih varijabli prikazan je na sljedećoj slici:
+
+
+
+_Napomena:_ Prilikom podešavanja putanja, za
 
 
 
