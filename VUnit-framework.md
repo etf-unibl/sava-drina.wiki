@@ -44,11 +44,17 @@ Za ispravan rad VUnit framework-a potrebno je dodati 2 sistemske varijable:
 
 Primjer podešavanja sistemskih varijabli prikazan je na sljedećoj slici:
 
+![Image](https://user-images.githubusercontent.com/75122997/214564319-3e274751-70a3-4a39-be85-59b18a524ddb.PNG)
+
+_Napomena:_ Podesiti odgovarajuće putanje prema lokaciji na sopstvenom računaru (U prethodnom primjeru _IntelFPGA_lite_ i _vunit-master_ direktorijum su smješteni na C drive).
 
 
-_Napomena:_ Prilikom podešavanja putanja, za
+## 3. Struktura VUnit Framework-a
 
+VUnit počiva na 2 osnovne komponente:
 
+1. _Python_ biblioteka: pruža alate koji pomažu u automatizaciji testiranja, administraciji i konfiguraciji.
 
+2. _VHDL_ biblioteka: skup biblioteka koji pomaže u uobičajenim zadacima verifikacije.
 
 
