@@ -85,7 +85,7 @@ vu = VUnit.from_argv()
 # 2. Kreiranje biblioteke 'lib'
 lib = vu.add_library("lib")
 
-# 3. Dodavanje svih fajlova sa ekstenzijom .vhd u kreiranu bublioteku u trenutnom direktorijumu
+# 3. Dodavanje svih fajlova sa ekstenzijom .vhd u kreiranu biblioteku u trenutnom direktorijumu
 lib.add_source_files("*.vhd")
 
 # Pokretanje vunit funkcije
