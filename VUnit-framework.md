@@ -190,7 +190,7 @@ Testni slučajevi se definišu u okviru `while-loop` konstrukcije:
 
     test_runner_cleanup(runner);
 ```
-A za kreiranje testnih slučajeva koristi se run funkcija VUnit-a i if-else konstrukcija:
+A za kreiranje testnih slučajeva koristi se `run` funkcija VUnit-a i `if-else` konstrukcija:
 
 ```
       if run("test_case_name_1") then
@@ -201,5 +201,9 @@ A za kreiranje testnih slučajeva koristi se run funkcija VUnit-a i if-else kons
 
       -- KOD ZA DRUGI TESTNI SLUČAJ
 
+      ...
+
       end if;
 ```
+
+Tada možemo pokrenuti sve ili određene testne slučajeve iz _Python_ okruženja tako što ćemo ih jednostavno pozvati imenom koje smo definisali u pozivu funkcije `run` : `run test_case_name_1` ili `run test_case_name_2`.
