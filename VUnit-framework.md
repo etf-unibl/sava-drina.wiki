@@ -207,3 +207,35 @@ A za kreiranje testnih slučajeva koristi se `run` funkcija VUnit-a i `if-else` 
 ```
 
 Tada možemo pokrenuti sve ili određene testne slučajeve iz _Python_ okruženja tako što ćemo ih jednostavno pozvati imenom koje smo definisali u pozivu funkcije `run` : `run test_case_name_1` ili `run test_case_name_2`.
+
+U nastavku slijedi jednosavan primjer sa višestrukim testnim slučajevima koji samo rade _report_ odgovarajuće poruke. U opštem slučaju to će biti VHDL kod koji je potreban za odgovarajuću simulaciju definisanu tim tstnim slučajem.
+
+```
+library vunit_lib;
+context vunit_lib.vunit_context;
+
+entity tb_example_many is
+  generic (runner_cfg : string);
+end entity;
+
+architecture tb of tb_example_many is
+begin
+  main : process
+  begin
+    test_runner_setup(runner, runner_cfg);
+
+    while test_suite loop
+
+      if run("test_pass") then
+        report "This will pass";
+
+      elsif run("test_fail") then
+        assert false report "It fails";
+
+      end if;
+    end loop;
+
+    test_runner_cleanup(runner);
+  end process;
+end architecture;
+```
