@@ -240,7 +240,7 @@ begin
 end architecture;
 ```
 
-## 5. Pokretanje test iz terminala
+## 5. Pokretanje testa iz terminala
 
 Za pokretanje testa iz terminala najprije je neophodno otvoriti novi terminal (CMD, PowerShell ili Windows terminal) i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`(u našem slučaju direktorijum `example`). Da bismo pokrenuli testni slučaj jednostavno samo otkucamo: 
  
