@@ -214,11 +214,11 @@ U nastavku slijedi jednosavan primjer sa višestrukim testnim slučajevima koji 
 library vunit_lib;
 context vunit_lib.vunit_context;
 
-entity tb_example_many is
+entity example?tb is
   generic (runner_cfg : string);
 end entity;
 
-architecture tb of tb_example_many is
+architecture tb of example_tb is
 begin
   main : process
   begin
@@ -239,3 +239,5 @@ begin
   end process;
 end architecture;
 ```
+
+## 5. Pokretanje testa iz terminala
