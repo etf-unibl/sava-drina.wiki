@@ -57,4 +57,8 @@ VUnit počiva na 2 osnovne komponente:
 
 2. _VHDL_ biblioteka: skup biblioteka koji pomaže u uobičajenim zadacima verifikacije.
 
+To je prikazano na dijagramu ispod:
 
+![Image](https://user-images.githubusercontent.com/75122997/214567639-f601095a-5c25-431e-9166-34858412f1f8.PNG)
+
+## 4. Razvoj testbench fajlova
