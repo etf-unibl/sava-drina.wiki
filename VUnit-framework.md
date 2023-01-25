@@ -136,11 +136,11 @@ tb_lib.add_source_files([TEST_PATH / "*.vhd"])
 VU.main()
 ```
 
-U odnosu na prethodni kod ovde imamo 2 dodatne linije kojima se definišu putanje do poddirektorijuma `design` i `testbench`. Pored toga, vrši se kreiranje 2 biblioteke `design_lib` (u koju se smiještaju svi izvorni fajlovi iz `design` poddirektorijuma) i `tb_lib `(u koju se smiještaju svi izvorni fajlovi iz `testbench` poddirektorijuma).
+U odnosu na prethodni kod ovjde imamo 2 dodatne linije kojima se definišu putanje do poddirektorijuma `design` i `testbench`. Pored toga, vrši se kreiranje 2 biblioteke `design_lib` (u koju se smiještaju svi izvorni fajlovi iz `design` poddirektorijuma) i `tb_lib `(u koju se smiještaju svi izvorni fajlovi iz `testbench` poddirektorijuma).
 
 ### 4.2. Podešavanje testbench fajla
 
-Da bismo postojeće testbench fajlove učinili kompatibulnim sa _VUnit_-om neophodno uvesti nekoliko dodatnih stavki u testbench fajl. Recimo da imamo testbench fajl `example_tb`. Potrebna podešavanja tog fajla u svrhu postizanja kompatibilnosti sa _VUnit_-om data su u okviru sljedećeg koda:
+Da bismo postojeće testbench fajlove učinili kompatibilnim sa _VUnit_-om neophodno je uvesti nekoliko dodatnih stavki u testbench fajl. Recimo da imamo testbench fajl `example_tb`. Potrebna podešavanja tog fajla u svrhu postizanja kompatibilnosti sa _VUnit_-om data su u okviru sljedećeg koda:
 ```
 library vunit_lib;
 context vunit_lib.vunit_context;
