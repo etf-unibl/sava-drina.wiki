@@ -284,4 +284,4 @@ Izgled `sub1_tb_wave.do` simulacionog fajla za navedeni primjer kombinacione mre
 
 ![Image](https://user-images.githubusercontent.com/75122997/214972182-254f4f61-deef-485e-b354-2804b40dcf68.PNG)
 
-Ukoliko se desi da vizuelnom inspekcijom otkrijemo eventualne greške u okviru testnog slučaja zbog čega mijenjamo i kod, ponovno kompajliranje, restartovanje i pokrtanje simulaciju odgovarajućeg testnog slučaja postiže se unosom komande `vunit_restart` u `Transcript` prozor _ModelSim_-a.
+Ukoliko se desi da vizuelnom inspekcijom otkrijemo eventualne greške u okviru testnog slučaja zbog čega mijenjamo kod, ponovno kompajliranje, restartovanje i pokrtanje simulaciju odgovarajućeg testnog slučaja postiže se unosom komande `vunit_restart` u `Transcript` prozor ModelSim-a.
