@@ -139,7 +139,32 @@ Redoslijed operacija kada se ovaj dizajn koristi kao I2S master prenosa:
 5. Ako je singal tx_init_o aktivan, pročitati registar prekida. Ako je LSBF na logičkoj jedinici, to ukazuje da su podaci u donjem dijelu bafera preneseni i da se mogu popuniti novim podacima. U suprotnom ako je bit HSBF na logičkoj jednici to ukazuje da su podaci u višem dijelu bafera preneseni , te da se mogu unijeti novi podaci.
 6. Ako su svi podaci prenešeni, podesiti TXEN na '0', da bi se onemogućila transakcija.
 
-  
+
+## I2S Reciever Master
+
+Ako je bit IS_RECIEVER postavljen na logičku jedinicu, onda dizajn konfigurišemo tako da radi u I2S Reciever master modu. Funkcionalni blok dijagram je prikazan na sledećoj slici:
+
+![image](https://user-images.githubusercontent.com/73527927/214964140-be244002-c0b6-404a-ab23-23fe769ca3d7.png)
+
+Možemo vidjeti da je dizajn veoma sličan prethodno opisanom dizajnu I2S Transmit Master, te da u veoma velikoj mjeri imaju i slične dijagram blokove, čija je namjena ista kao i u prethodnom slučaju, pa ih nećemo detaljno opisivati. Osnovna razlika je u tabeli registara koju treba konfigurisati, iako isto postoje dvije vrste registara, oni za konfiguraciju, te oni za prekide, pa tabele sa svim registrima i opisima su dati u prilogu:
+
+![image](https://user-images.githubusercontent.com/73527927/214965103-69a93303-6677-4fe8-ba30-dcd9347127d8.png)
+
+![image](https://user-images.githubusercontent.com/73527927/214965146-9ae4ccb0-acc0-4d27-b77b-c98e01272535.png)
+_Tabela za konfiguraciju prijemne strane_
+
+![image](https://user-images.githubusercontent.com/73527927/214965216-9c272afe-66e1-49c0-9f72-413c54c66682.png)
+_Tabela prekida registra_
+
+S obzirom na to da su moduli slična kao u prethodnom slučaju njihove razlike su najprimjetniji prilikom opisa mašine stanja, pa s obzirom na to opisaćemo FSM I2S Reciever Master modula:
+
+1. Podesiti parametar IS_RECIEVER na logičku 1,
+2. Postaviti parametre ADDR_WIDTH i DATA_WIDTH na odgovarajuće vrijednosti (Pogledati tabelu)
+3. Podesiti konfiguracione registre na odgovarajuće vrijednosti, te registre prekida,
+4. Ako je signal rx_init_o aktivan, pročitati vrijednost iz registra prekida. Ako je LSBF bit na '1', to ukazuje da su podaci u donjem dijelu bafera uzorka puni i da ih se može pročitati. Međutim ako je bit HSBF na '1', to ukazuje da su podaci u višem dijelu bafera puni i da ih se može pročitati.
+5. Ako su svi podaci primljeni, postaviti RXEN na '0' da bi onemogućili I2S master prijem.
+
+
  
 
 
