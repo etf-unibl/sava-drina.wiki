@@ -251,11 +251,13 @@ Zatim je prikazana inicijalizacija dizajna koji se testira.
 
 ![Image](https://user-images.githubusercontent.com/58885025/214900762-d54eadb8-473a-48ac-aee0-fdf3f40fb6c8.png)
 
-Kao što je iznad pomenuto testni slučajevi se definišu unutar while-loop konstukcije, a funkcijom run se definišu testni slučajevi. Na slici ispod vidimo da imamo četiri testna slučaja za ovaj dizajn. Nakon poziva funkcije run za određen testni slučaj, provjerava se ispunjenost uslova. `Check` i `check_false` procedure vrši provjeru vrijednosti specifičnih parametara, u konkretnom slučaju vrijednost parametra `ctrl_in`  i dodjeljene vrijednosti parametru `expr` i ispisuje konkretnu poruku.
+Kao što je iznad pomenuto testni slučajevi se definišu unutar while-loop konstrukcije. Da bismo verifikovali dizajn koristimo VUnit funkciju `run` unutar `test-suite` da bismo kreirali testne slučajeve za verifikaciju izlaza. Na slici ispod vidimo da imamo četiri testna slučaja za ovaj dizajn. Nakon poziva funkcije `run` za određen testni slučaj, provjerava se ispunjenost uslova. `Check` i `check_false` procedure vrše provjeru vrijednosti specifičnih parametara, u konkretnom slučaju vrijednost parametra `ctrl_in`  i dodjeljene vrijednosti parametru `expr` i ispisuje konkretnu poruku. 
 
 ![Image](https://user-images.githubusercontent.com/58885025/214904458-e07ce7a8-bf5c-43b0-9a8d-e9efdb866311.png)
 
+U procesu stimuli_generator (kod prikazan na slici ispod) se dodjeljuju vrijednosti za gore pomenute varijable u zavisnosti od konkretnih slučajeva.
 
+![Image](https://user-images.githubusercontent.com/58885025/214910128-1a404e8f-1b1a-4914-8089-9b162d9325ec.png)
 
 
 ## 5. Pokretanje testa iz terminala
@@ -265,6 +267,10 @@ Za pokretanje testa iz terminala najprije je neophodno otvoriti novi terminal (C
 `python .\run.py *test_pass `
 
 Ovom komandom VUnit će kompajlirati sve VHDL datoteke u ispravnom redoslijedu i analizirati ih, tražeći VUnit testbench fajlove. A zatim će pogledati unutar tih datoteka, tražeći `run` funkciju sa imenom testnog slučaja `test_pass` da bi je izvršio.
+
+Na slici ispod je prikazan primjer pokretanja testnog slučaja `test_addition` iz gore opisanog primjera kombinacione mreže.
+
+![Image](https://user-images.githubusercontent.com/58885025/214910582-ad7b8804-ee6d-419b-95dd-4e9eb51d844b.png)
 
 ## 6. Pokretanje testa u GUI simulatora
 
