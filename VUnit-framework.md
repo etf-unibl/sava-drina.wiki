@@ -238,7 +238,25 @@ begin
     test_runner_cleanup(runner);
   end process;
 end architecture;
-```
+``` 
+_**Kako izgleda struktura jednog testbench fajla?**_
+
+Na primjeru kombinacione mreže koja implementira sabiranje i oduzimanje dva 16-bitna broja, kao i inkrementovanje i dekrementovanje biće objašnjeno šta je sve potrebno da sadrži jedan testbench fajl.
+
+Prvi korak je definisanje signala koji su potrebni za dizajn koji se testira i same komponente sub1.
+
+![Image](https://user-images.githubusercontent.com/58885025/214899927-e65d4d32-f7a6-4c01-8b49-271f7f2929a0.png)
+
+Zatim je prikazana inicijalizacija dizajna koji se testira.
+
+![Image](https://user-images.githubusercontent.com/58885025/214900762-d54eadb8-473a-48ac-aee0-fdf3f40fb6c8.png)
+
+Kao što je iznad pomenuto testni slučajevi se definišu unutar while-loop konstukcije, a funkcijom run se definišu testni slučajevi. Na slici ispod vidimo da imamo četiri testna slučaja za ovaj dizajn. Nakon poziva funkcije run za određen testni slučaj, provjerava se ispunjenost uslova. `Check` i `check_false` procedure vrši provjeru vrijednosti specifičnih parametara, u konkretnom slučaju vrijednost parametra `ctrl_in`  i dodjeljene vrijednosti parametru `expr` i ispisuje konkretnu poruku.
+
+![Image](https://user-images.githubusercontent.com/58885025/214904458-e07ce7a8-bf5c-43b0-9a8d-e9efdb866311.png)
+
+
+
 
 ## 5. Pokretanje testa iz terminala
 
