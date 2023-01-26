@@ -99,7 +99,48 @@ Na poslednje dvije slike iz prethodnog poglavlja definisali smo dva načina komu
 
 ## Wishbone magistrala
 
-Prvi modul koji je potrebno objasniti je "WISHBONE Interface". Bez obzira da li se ovaj dizajn koristi kao I2S master ili I2S slave, ovaj interfejs ima standarndu "Wishbone" magistralu povezanu sa mikroprocesorom, kao što je i prikazana na slikama. Ovaj modul zapravo predstavlja skup adresabilnig registara ili bafera iz kojih se može čitati ili upisivati podaci. Dakle, iz ovih registara procesor može da čita i upisuje podatke, te kontroliše rad I2S protokola.  
+Prvi modul koji je potrebno objasniti je "WISHBONE Interface". Bez obzira da li se ovaj dizajn koristi kao I2S master ili I2S slave, ovaj interfejs ima standarndu "Wishbone" magistralu povezanu sa mikroprocesorom, kao što je i prikazana na slikama. Ovaj modul zapravo predstavlja skup adresabilnig registara ili bafera iz kojih se može čitati ili upisivati podaci. Dakle, iz ovih registara procesor može da čita i upisuje podatke, te kontroliše rad I2S protokola. Konfiguracijom bita, određeni specifikacijom, vršimo kompletnu kontrolu magistrale, a to možemo vidjeti u narednoj tabeli:
+
+![image](https://user-images.githubusercontent.com/73527927/214951083-c875a226-11a5-4f41-80bf-3c744d2ea232.png)
+
+Vidimo da postoje biti koji regulišu adresabilan pristup, kojim ćemo dalje vrštiti prenos bita na određenu adresu. Širina adrese i podataka definisani su paramtetrima ADDR_WIDTH_ i DATA_WIDTH. Vrijednost ADDR_WIDTH se kreće od 5 do 9 bita, a vrijednost DATA_WIDTH se kreće od 16 do 32 bita..
+
+## I2S Transmit Master
+
+U pogldavlju gdje smo objašnjavali blok dijagrame I2S protokola, objasnili smo i osnovni princip rada I2S transmitera, dok ćemo u ovom poglavlju prikazati detaljan blok dijagram ovog transivera, na čijoj bazi će biti zasnovana i realizacija koja će dalje biti evaluirana na FPGA ploči. Na slici je prikazan detaljan blok dijagram:
+
+![image](https://user-images.githubusercontent.com/73527927/214952259-bd7173ed-83ae-442e-b1b3-5daf01e256c8.png)
+
+Možemo vidjeti da se koriste dva registra za interakciju sa magistralom kada se ovaj vid prenosa koristi kao I2S Transmit master. Prvi registar će da kontroliče rad I2S prenosa, dok će drugi registar da kontroilše prekide. U nastavku se nalaze tabele u kojima se nalaze svi bitni parametri za konfiguraciju registara:
+
+![image](https://user-images.githubusercontent.com/73527927/214953265-ce286a44-390b-45a2-b2bf-4fdd6d4a2e55.png)
+_Dva osnovna registra i njihova namjena_
+
+![image](https://user-images.githubusercontent.com/73527927/214953468-a67665cd-11cf-473c-bf67-2855b8f5c840.png)
+_Kofiguracija prvog registra_
+
+![image](https://user-images.githubusercontent.com/73527927/214954007-37786712-cc10-4b83-a1a3-4dae614265ec.png)
+_Opis na nivou bita za korišenje prekida_
+
+Dalje, u blok dijagramu je prikazan i blok koji se zove "Transmit Sample Buffer", tj. bafer za prenos uzoraka podataka. Ovaj bafer je podijeljen na dva jednaka dijela. Adrese donjeg dijela su u intervalu od _0 do 2*(ADDR_WIDTH - 2)-1_, a adrese višeg dijela se nalaze u intervalu _od 2*(ADDR_WIDTH-2) do 2*(ADDR_WIDTH -1)-1_. Kada se ovaj dizajn koristi kao I2S master prenosa, blok koji se odnosi na magistralu, a koji smo opisali, može samo da upisuje podatke u bafer. Ovo ukazuje na WISHBONE prisupni konfiguracioni registar ili pristup za registar prekida
+
+I kao poslednji blok za opis ostao je Parallel-to-serial Converter. Ako su konfiguracioni biti postavljeni na unaprijed zadanu vrijednost (TXEN = '1'), paralelno serijski pretvarač generiše singale na osnovu podešavanja konfiguracionog registra (pogledati tabelu vezanu za konfiguraciju registra). U međuvremenu čita podatke iz bafera i prenosi ih na serijsku liniju podataka.
+
+Nakon što smo objasnili značenje blok dijagrama, prije izrade samog VHDL koda i simulacije na FPGA platformi, potrebno je napraviti mašinu sa konačnim brojem stanja, te objasniti korake, kako bi se što jednostavnije realizovao sam kod. U prilogu se nalazi fundamentalna i najosnovniji način realizacije mašine stanja uz adekvatan opis svih koraka:
+
+![image](https://user-images.githubusercontent.com/73527927/214960798-b9d6c813-b696-447f-b359-fd5fa4dbed4c.png)
+
+Redoslijed operacija kada se ovaj dizajn koristi kao I2S master prenosa:
+
+1. Postaviti parametar IS_RECIEVER na nula,
+2. Postaviti parametre ADDR_WIDTH i DATA_WIDTH na odgovarajuće vrijednosti koje čitamo iz tabele,
+3. Upisati podatke u bafer (najznačajniji bit signala "wb_addr" koji mora biti postavljen na vrijednost 1),
+4. Podesiti registar konfiguracije vrijednosti. Omogućiti izlaz prekida
+5. Ako je singal tx_init_o aktivan, pročitati registar prekida. Ako je LSBF na logičkoj jedinici, to ukazuje da su podaci u donjem dijelu bafera preneseni i da se mogu popuniti novim podacima. U suprotnom ako je bit HSBF na logičkoj jednici to ukazuje da su podaci u višem dijelu bafera preneseni , te da se mogu unijeti novi podaci.
+6. Ako su svi podaci prenešeni, podesiti TXEN na '0', da bi se onemogućila transakcija.
+
+  
+ 
 
 
 
