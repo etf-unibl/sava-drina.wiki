@@ -33,7 +33,11 @@ Linija serijskih podataka prenosi dva vremenski multipleksirana kanala podataka 
 # I2S Transmitter i Receiver
 
 I2S modul podržava i prenos i prijem serijskih audio podataka. U oba slučaja serijski podaci se pomijeraju sinhrono sa signalima SCK I WS.
-I Transmitter i Receiver mogu raditi i u Master i u Slave režimu rada.
+I Transmitter i Receiver mogu raditi i u Master i u Slave režimu rada. Najbolji primjer za to su sledeći blok dijagrami koji opisuju ovaj vid komunikacije:
+
+![image](https://user-images.githubusercontent.com/73527927/214871354-0c7167cb-7772-49b4-96c6-2e4e5d0cfc92.png)
+
+
 
 ##  I2S Transmiter
 
@@ -65,9 +69,27 @@ Podaci se čitaju sa sd_in pina na rastuću ivicu sclk signala. Mclk predstavlja
 
 # Blok dijagram I2S transakcije
 
+Prije svega postoji gledajući specifikacioni dokument jedne ovakve komunikacije, moguće je objasniti osnovni način komunikacije između master i slave uređaja:
+
+![image](https://user-images.githubusercontent.com/73527927/214873179-b5d29138-c433-4dc5-a423-9b7978fcf618.png)
+
+Gledajući ovaj dijagram, dolazimo do zaključka da komunikacija koja će se odvijati mora biti dvosmjerana, tj. master će inicirati komunikaciju, slaće konfiguracione bajtove, međutim slave mora biti u mogućnosti da odgovori sa ACK bitom, koji zapravo određuje kraj komunikacije. Sve ovo da bi funkcionisalo, potrebno je da se između prijemne i predajne strane nalazi kontroler koji će vrštiti obradu. U našem slučaju to će biti FPGA procesor.
+
 U nastavku se nalazi blok dijagram transakcije, gdje je prikazana veza između FPGA ploče, te kako bi trebale da izgledaju sve prateće signalne linije potrebne za komunikaciju između pomenutog modula i transmisione linije, koja se vezuje na predajni i prijemni modul:
 
 ![image](https://user-images.githubusercontent.com/73527927/213310858-58769831-45b3-40f9-b0e2-51964a2cd12c.png)
+
+Ovakva struktura za ovaj projekat može biti kompleksna pa se nastoji minimalizovati postojeću blok šemu, kako bi došli do što jednostavnijeg rješenja.
+
+Dalje, na osnovu toga možemo razložiti kompletan dijagram na dva dijela, koji će veoma jasno kompleksnu šemu dovesti kasnije do realziacije. U prilogu se nalaze blok dijagrami prijemne i predajne strane, te način kako bi se u suštini trebalo minimalizovano povezati:
+
+![image](https://user-images.githubusercontent.com/73527927/214883248-4df03bc2-81e6-4c38-9f69-cf68144d2829.png)
+
+S obzirom na to da smo rekli da ovdje riječ o polu-dupleksnoj komunikaciji, na slici iznad je prikazana predajna strana dijagrama, koji će odmjerene signale slati na RX liniju, a koja je dalje povezana na DA konvertor. Ovdje se jasno vidi da je I2S Transmiter zapravo master čvor i da će on inicirati komunikaciju koja će se konfigurisati na FPGA ploči. Postoji još jedan način realizacije, a koji će biti potreban u ovom projektu. Naime, moramo realizovati i prijemnu stranu, koja takođe mora imati svoju TX i RX liniju, a koja će odmjeren signale procesuirati do kontrolne jedinice namijenjene za obradu signala. U tom slučaju I2S Reciever ima ulogu master čvora, a čija blok šema izgleda na sledeći način:
+
+![image](https://user-images.githubusercontent.com/73527927/214884861-40e6e804-92ce-4aab-bbe3-9b9348999a8e.png)
+
+Na osnovu ova dva dijagrama realizovaćemo našu I2S strukturu.  
 
 
 
