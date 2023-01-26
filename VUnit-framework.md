@@ -272,9 +272,9 @@ Na slici ispod je prikazan primjer pokretanja testnog slučaja `test_addition` i
 
 ![Image](https://user-images.githubusercontent.com/58885025/214910582-ad7b8804-ee6d-419b-95dd-4e9eb51d844b.png)
 
-## 6. Pokretanje testa u GUI simulatora
+## 6. Pokretanje testa u GUI simulatoru
 
-VUnit obezbjeđuje automatizovan način za pokretanje testova i u simulatoru. Na ovaj način dobijamo vizuelni prikaz signala u ModelSim simulatoru koji smo konfigurisali. Za pokretanje testa u grafičko korisničkom interfejsu potrebno je otvoriti terminal i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`. Za pokretanje testnog slučaja potrebno je otkucati:
+VUnit obezbjeđuje automatizovan način za pokretanje testova i u simulatoru. Na ovaj način dobijamo vizuelni prikaz signala u ModelSim simulatoru koji smo konfigurisali. Za pokretanje testa u grafičkom korisničkom interfejsu potrebno je otvoriti terminal i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`. Za pokretanje testnog slučaja potrebno je otkucati:
 
 `python .\run.py *test_pass -g` 
 
