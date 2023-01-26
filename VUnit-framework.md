@@ -243,7 +243,7 @@ _**Kako izgleda struktura jednog testbench fajla?**_
 
 Na primjeru kombinacione mreže koja implementira sabiranje i oduzimanje dva 16-bitna broja, kao i inkrementovanje i dekrementovanje biće objašnjeno šta je sve potrebno da sadrži jedan testbench fajl.
 
-Prvi korak je definisanje signala koji su potrebni za dizajn koji se testira i same komponente sub1.
+Prvi korak je definisanje signala koji su potrebni za dizajn koji se testira i same komponente `sub1`.
 
 ![Image](https://user-images.githubusercontent.com/58885025/214899927-e65d4d32-f7a6-4c01-8b49-271f7f2929a0.png)
 
@@ -251,22 +251,22 @@ Zatim je prikazana inicijalizacija dizajna koji se testira.
 
 ![Image](https://user-images.githubusercontent.com/58885025/214900762-d54eadb8-473a-48ac-aee0-fdf3f40fb6c8.png)
 
-Kao što je iznad pomenuto testni slučajevi se definišu unutar while-loop konstrukcije. Da bismo verifikovali dizajn koristimo VUnit funkciju `run` unutar `test-suite` da bismo kreirali testne slučajeve za verifikaciju izlaza. Na slici ispod vidimo da imamo četiri testna slučaja za ovaj dizajn. Nakon poziva funkcije `run` za određen testni slučaj, provjerava se ispunjenost uslova. `Check` i `check_false` procedure vrše provjeru vrijednosti specifičnih parametara, u konkretnom slučaju vrijednost parametra `ctrl_in`  i dodjeljene vrijednosti parametru `expr` i ispisuje konkretnu poruku. 
+Kao što je iznad pomenuto testni slučajevi se definišu unutar `while-loop` konstrukcije. Da bismo verifikovali dizajn koristimo VUnit funkciju `run` unutar `test-suite` da bismo kreirali testne slučajeve za verifikaciju izlaza. Na slici ispod vidimo da imamo četiri testna slučaja za ovaj dizajn. Nakon poziva funkcije `run` za određen testni slučaj, provjerava se ispunjenost uslova. `Check` i `check_false` procedure vrše provjeru vrijednosti specifičnih parametara, u konkretnom slučaju vrijednost parametra `ctrl_in`  i dodjeljene vrijednosti parametru `expr` i ispisuje konkretnu poruku. 
 
 ![Image](https://user-images.githubusercontent.com/58885025/214904458-e07ce7a8-bf5c-43b0-9a8d-e9efdb866311.png)
 
-U procesu stimuli_generator (kod prikazan na slici ispod) se dodjeljuju vrijednosti za gore pomenute varijable u zavisnosti od konkretnih slučajeva.
+U procesu `stimuli_generator `(kod prikazan na slici ispod) se dodjeljuju vrijednosti za gore pomenute varijable u zavisnosti od konkretnih slučajeva.
 
 ![Image](https://user-images.githubusercontent.com/58885025/214910128-1a404e8f-1b1a-4914-8089-9b162d9325ec.png)
 
 
 ## 5. Pokretanje testa iz terminala
 
-Za pokretanje testa iz terminala najprije je neophodno otvoriti novi terminal (CMD, PowerShell ili Windows terminal) i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`(u našem slučaju direktorijum `example`). Da bismo pokrenuli testni slučaj jednostavno samo otkucamo: 
+Za pokretanje testa iz terminala najprije je neophodno otvoriti novi terminal (CMD, PowerShell ili Windows terminal) i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`. Da bismo pokrenuli testni slučaj jednostavno samo otkucamo: 
  
-`python .\run.py *test_pass `
+`python .\run.py *test_addition`
 
-Ovom komandom VUnit će kompajlirati sve VHDL datoteke u ispravnom redoslijedu i analizirati ih, tražeći VUnit testbench fajlove. A zatim će pogledati unutar tih datoteka, tražeći `run` funkciju sa imenom testnog slučaja `test_pass` da bi je izvršio.
+Ovom komandom VUnit će kompajlirati sve VHDL datoteke u ispravnom redoslijedu i analizirati ih, tražeći VUnit testbench fajlove. A zatim će pogledati unutar tih datoteka, tražeći `run` funkciju sa imenom testnog slučaja `test_addition` da bi je izvršio.
 
 Na slici ispod je prikazan primjer pokretanja testnog slučaja `test_addition` iz gore opisanog primjera kombinacione mreže.
 
@@ -276,9 +276,11 @@ Na slici ispod je prikazan primjer pokretanja testnog slučaja `test_addition` i
 
 VUnit obezbjeđuje automatizovan način za pokretanje testova i u simulatoru. Na ovaj način dobijamo vizuelni prikaz signala u ModelSim simulatoru koji smo konfigurisali. Za pokretanje testa u grafičkom korisničkom interfejsu potrebno je otvoriti terminal i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`. Za pokretanje testnog slučaja potrebno je otkucati:
 
-`python .\run.py *test_pass -g` 
+`python .\run.py *test_addition -g` 
 
-U konkretnom primjeru ime testnog slučaja `test_pass` zamijenimo sa stvarnim imenom.
+**_Napomena:_** Kako bi vizuelni prikaz signala u ModelSim simulatoru bio moguć neophodno je da se prije toga definiše fajl sa ekstenzijom `.do` koji po konvenciji treba da ima naziv `naziv_tb_fajla_wave.do` i da se u `run.py` skripti obezbijedi putanja do tog fajla. U okviru .do fajla se dodaju signali koji će biti vizuelno prikazani i navode se druga potrebna podešavanja same simulacije.
+
+Izgled sub1_tb_wave.do simulacionog fajla za navedeni primjer kombinacione mreže dat je na slici ispod:
 
 
 
