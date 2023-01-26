@@ -59,6 +59,8 @@ Parametar mclk_sclk_ratio definiše broj ciklusa glavnog kloka (mclk) po ciklusu
 
 ![image](https://user-images.githubusercontent.com/73527927/213310233-697134ff-f95f-473a-9697-8008f3cca053.png)
 
+Formule za računanje frekvencije su uopštene, međutim u zavisnosti od odabira realizacije, moguće je da se dođe do njihovih korekcija.
+
 ## I2S Receiver
 
 Signal koji su neophodni za ovakav način komunikacije su prikazani na slici ispod:
@@ -90,6 +92,14 @@ S obzirom na to da smo rekli da ovdje riječ o polu-dupleksnoj komunikaciji, na 
 ![image](https://user-images.githubusercontent.com/73527927/214884861-40e6e804-92ce-4aab-bbe3-9b9348999a8e.png)
 
 Na osnovu ova dva dijagrama realizovaćemo našu I2S strukturu.  
+
+# Razgradnja blok dijagrama i njihova realizacija
+
+Na poslednje dvije slike iz prethodnog poglavlja definisali smo dva načina komunikacije koji su nama potrebni za realizaciju projektna, te na osnovu koje će se vršiti komunikacija između AD/DA konvertora, preko FPGA, sa vanjskim okruženjem. Potrebno je sada detaljnije ući u realizaciju gore pomenutih blok dijagrama, kako bi iskristalisali konačan hardverski dizajn.
+
+## Wishbone magistrala
+
+Prvi modul koji je potrebno objasniti je "WISHBONE Interface". Bez obzira da li se ovaj dizajn koristi kao I2S master ili I2S slave, ovaj interfejs ima standarndu "Wishbone" magistralu povezanu sa mikroprocesorom, kao što je i prikazana na slikama. Ovaj modul zapravo predstavlja skup adresabilnig registara ili bafera iz kojih se može čitati ili upisivati podaci. Dakle, iz ovih registara procesor može da čita i upisuje podatke, te kontroliše rad I2S protokola.  
 
 
 
