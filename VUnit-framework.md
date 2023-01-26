@@ -247,3 +247,14 @@ Za pokretanje testa iz terminala najprije je neophodno otvoriti novi terminal (C
 `python .\run.py *test_pass `
 
 Ovom komandom VUnit će kompajlirati sve VHDL datoteke u ispravnom redoslijedu i analizirati ih, tražeći VUnit testbench fajlove. A zatim će pogledati unutar tih datoteka, tražeći `run` funkciju sa imenom testnog slučaja `test_pass` da bi je izvršio.
+
+## 6. Pokretanje testa u GUI simulatora
+
+VUnit obezbjeđuje automatizovan način za pokretanje testova i u simulatoru. Na ovaj način dobijamo vizuelni prikaz signala u ModelSim simulatoru koji smo konfigurisali. Za pokretanje testa u grafičko korisničkom interfejsu potrebno je otvoriti terminal i pozicionirati se u odgovarajući direktorijum projekta gdje se nalazi skripta `run.py`. Za pokretanje testnog slučaja potrebno je otkucati:
+
+`python .\run.py *test_pass -g` 
+
+U konkretnom primjeru ime testnog slučaja `test_pass` zamijenimo sa stvarnim imenom.
+
+
+
