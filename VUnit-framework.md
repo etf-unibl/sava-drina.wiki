@@ -278,9 +278,10 @@ VUnit obezbjeđuje automatizovan način za pokretanje testova i u simulatoru. Na
 
 `python .\run.py *test_addition -g` 
 
-**_Napomena:_** Kako bi vizuelni prikaz signala u ModelSim simulatoru bio moguć neophodno je da se prije toga definiše fajl sa ekstenzijom `.do` koji po konvenciji treba da ima naziv `naziv_tb_fajla_wave.do` i da se u `run.py` skripti obezbijedi putanja do tog fajla. U okviru .do fajla se dodaju signali koji će biti vizuelno prikazani i navode se druga potrebna podešavanja same simulacije.
+**_Napomena:_** Kako bi vizuelni prikaz signala u ModelSim simulatoru bio moguć neophodno je da se prije toga definiše fajl sa ekstenzijom `.do` koji po konvenciji treba da ima naziv `naziv_tb_fajla_wave.do` i da se u `run.py` skripti obezbijedi putanja do tog fajla. U okviru `.do` fajla se dodaju signali koji će biti vizuelno prikazani i navode se druga potrebna podešavanja same simulacije.
 
-Izgled sub1_tb_wave.do simulacionog fajla za navedeni primjer kombinacione mreže dat je na slici ispod:
+Izgled `sub1_tb_wave.do` simulacionog fajla za navedeni primjer kombinacione mreže dat je na slici ispod:
 
+![Image](https://user-images.githubusercontent.com/75122997/214972182-254f4f61-deef-485e-b354-2804b40dcf68.PNG)
 
-
+Ukoliko se desi da vizuelnom inspekcijom otkrijemo eventualne greške u okviru testnog slučaja zbog čega mijenjamo i kod, ponovno kompajliranje, restartovanje i pokrtanje simulaciju odgovarajućeg testnog slučaja postiže se unosom komande `vunit_restart` u `Transcript` prozor _ModelSim_-a.
