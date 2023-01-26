@@ -168,7 +168,7 @@ context vunit_lib.vunit_context;
 
 Zatim se dodaje _runner configuration_ u entitet testbench fajla (koji je inače prazan) komandom `generic (runner_cfg : string);`. `runner_cfg `je generička konstanta koja omogućava _Python test runner_-u da kontroliše testbench. To jest, možemo pokrenuti testove iz _Python_ okruženja. Ova generička konstanta je obavezna i ne mijenja se.
 
-`main` je glavni kontrolni proces za testbench. Uvijek počinje sa procedurom `test_runner_setup` i završava se sa procedurom `test_runner_cleanup`. Preciznije govoreći, mi umotavamo svoj postojeći kod u glavni kontrolni proces sa pozivima `test_runner_setup `i `test_runner_cleanup`. _**Simulacija živi između ove dvije procedure, tj. `test_runner_cleanup` terminira simulaciju i zato se treba ukloniti kod iz našeg postojećeg testbench fajla koji vrši terminiranje (kao što je npr. poziv `assert` za simulaciju).**_ VUnit testbench mora biti prekinut pozivom `test_runner_cleanup` procedure. Ove procedure su deo _VUnit run_ biblioteke. Više informacija o ovoj biblioteci može se pronaći u njenom [korisničkom uputstvu](https://vunit.github.io/run/user_guide.html#run-library).
+`main` je glavni kontrolni proces za testbench. Uvijek počinje sa procedurom `test_runner_setup` i završava se sa procedurom `test_runner_cleanup`. Preciznije govoreći, mi umotavamo svoj postojeći kod u glavni kontrolni proces sa pozivima `test_runner_setup `i `test_runner_cleanup`. _**Simulacija živi između ove dvije procedure, tj. `test_runner_cleanup` terminira simulaciju i zato se treba ukloniti kod iz našeg postojećeg testbench fajla koji vrši terminiranje (kao što je npr. poziv `assert` za simulaciju).**_ VUnit testbench mora biti prekinut pozivom `test_runner_cleanup` procedure. Ove procedure su dio _VUnit run_ biblioteke. Više informacija o ovoj biblioteci može se pronaći u njenom [korisničkom uputstvu](https://vunit.github.io/run/user_guide.html#run-library).
 
 Prethodni primjer je jednostavan. Samo se vrši _report_ poruke "Hello world!", ali nas zanima kako napraviti više testnih slučajeva u okviru jednog testbench fajla od kojih se svaki izvodi u pojedinačnim, nezavisnim, simulacijama. Stavljanje više testova u testbench fajl je dobar način za dijeljenje zajedničkog okruženja za testiranje.
 
@@ -214,7 +214,7 @@ U nastavku slijedi jednosavan primjer sa višestrukim testnim slučajevima koji 
 library vunit_lib;
 context vunit_lib.vunit_context;
 
-entity example?tb is
+entity example_tb is
   generic (runner_cfg : string);
 end entity;
 
