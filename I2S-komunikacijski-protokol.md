@@ -52,15 +52,11 @@ Ovdje sada imamo takvu situaciju, gdje će naše TX i RX linije da kontroliše m
 
 Nakon prikazane uopštene šeme i načina komunikacije na prvoj slici, na drugoj slici imamo detaljniju blok šemu I2S komunikacije pomoću koje će se odvijati komunikacija. Na lijevoj strani se nalazi RX linija koja će ADCDAT podatke upisivati u pomjerački registar, a koji su povezani sa dva bafera, u zavisnosi da li se radi o lijevom ili desnom kanalu. Nakon toga slijedi faza obrade podataka koji će se dalje proslijediti na TX stranu. Dalje, slijedi uzimanje podataka iz bafera i njihovo slanje na CODEC.
 
-U prilogu se nalaze mogući način realizacije prijemne i predajne strane:
+U prilogu se nalaze mogući način realizacije:
 
-![image](https://user-images.githubusercontent.com/73527927/215345485-96fb3ae6-d7c5-4733-9890-89d1592e6a68.png)
+![image](https://user-images.githubusercontent.com/73527927/215345834-e9d83455-d559-4a31-94bb-44ae0c3bcc69.png)
 
-Prijemna strana 
 
-![image](https://user-images.githubusercontent.com/73527927/215345508-f5eec94b-9a89-4856-abbb-4a02043af259.png)
-
-Predajna strana
 
 
 
