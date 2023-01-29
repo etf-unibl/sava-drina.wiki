@@ -54,7 +54,7 @@ Nakon prikazane uopštene šeme i načina komunikacije na prvoj slici, na drugoj
 
 U prilogu se nalaze mogući način realizacije:
 
-![image](https://user-images.githubusercontent.com/73527927/215345834-e9d83455-d559-4a31-94bb-44ae0c3bcc69.png)
+![image](https://user-images.githubusercontent.com/73527927/215345886-4a9a479d-9a19-4b8a-8186-65bc0093210d.png)
 
 
 
