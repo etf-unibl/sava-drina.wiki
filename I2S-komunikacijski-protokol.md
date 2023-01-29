@@ -48,7 +48,8 @@ Prije svega postoji gledajući specifikacioni dokument jedne ovakve komunikacije
 
 Ovdje sada imamo takvu situaciju, gdje će naše TX i RX linije da kontroliše master (u našem slučaku logika koja će se realitovati pomoću FPGA platforme).  Takođe ovaj uređaj će da generiše SCK i WS liniju.
 
-![image](https://user-images.githubusercontent.com/73527927/215344943-7b991b9e-53ba-458f-b7b6-763da2f72559.png)
+![image](https://user-images.githubusercontent.com/73527927/215346302-9922695e-1239-4abd-8b39-0200eb14e138.png)
+
 
 Nakon prikazane uopštene šeme i načina komunikacije na prvoj slici, na drugoj slici imamo detaljniju blok šemu I2S komunikacije pomoću koje će se odvijati komunikacija. Na lijevoj strani se nalazi RX linija koja će ADCDAT podatke upisivati u pomjerački registar, a koji su povezani sa dva bafera, u zavisnosi da li se radi o lijevom ili desnom kanalu. Nakon toga slijedi faza obrade podataka koji će se dalje proslijediti na TX stranu. Dalje, slijedi uzimanje podataka iz bafera i njihovo slanje na CODEC.
 
